@@ -1,0 +1,26 @@
+name: Update EWR status card
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours, at 17 past the hour (UTC)
+  workflow_dispatch:          # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check EWR and redraw the card
+        run: python3 ewr_status.py
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ewr-card.svg data/ewr_history.csv
+          git diff --cached --quiet || git commit -m "Update EWR status card"
+          git push
