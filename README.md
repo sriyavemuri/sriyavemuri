@@ -3,8 +3,9 @@
 I'm a data analyst finishing a Master of Business and Science in Analytics at Rutgers (May 2027), on top of a BS in Computer Science. I like turning messy data into decisions people can act on, especially in business, finance, and operations.
  
 **Right now I'm**
-- Building Python tools and a Looker Studio dashboard that turn 12 semesters of application data into reports for the Rutgers MBS Externship Exchange
-- Working on a SQL project in Google BigQuery (coming January 2027)
+- Building Python tools and a Looker Studio dashboard that turns application data into reports for the Rutgers MBS Externship Exchange
+- Putting the final touches on a small project about SpongeBob I have been working on.
+- Planning a SQL project using Google BigQuery (coming January 2027).
 - Looking for full-time data, financial, and business analyst roles in the US
  
 ### Featured projects
