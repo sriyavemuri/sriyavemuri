@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 FEED_URL = "https://nasstatus.faa.gov/api/airport-status-information"
 AIRPORT = "EWR"
+AIRPORT_NAME = "Newark (EWR)"
 HISTORY_CSV = os.path.join("data", "ewr_history.csv")
 CARD_SVG = "ewr-card.svg"
 DAYS_SHOWN = 30
@@ -81,7 +82,12 @@ def parse_status(xml_bytes: bytes) -> dict:
             reason = clean_reason(text_of(entry, "Reason"))
 
             if "closure" in name:
-                consider(4, "Airport closure", reason)
+                runway = re.search(r"RWY\s+([0-9]{1,2}[LRC]?(?:/[0-9]{1,2}[LRC]?)?)", text_of(entry, "Reason"))
+                reopen = text_of(entry, "Reopen").rstrip(".")
+                if runway:  # the FAA lists runway closures here too; those aren't a full closure
+                    consider(2, f"Runway {runway.group(1)} closed", f"reopens {reopen}" if reopen else "")
+                else:
+                    consider(4, "Airport closure", f"reopens {reopen}" if reopen else "")
             elif "ground stop" in name:
                 until = text_of(entry, "End_Time")
                 consider(4, "Ground stop", f"{reason} · until {until}" if until else reason)
@@ -170,20 +176,26 @@ def draw_card(status: dict, history: list[dict], now_et: datetime) -> str:
     delayed = sum(1 for r in checks if int(r["level"]) > 0)
     share = f"{round(100 * delayed / len(checks))}%" if checks else "n/a"
 
-    detail = status["detail"].capitalize() if status["detail"] else "Normal operations"
+    detail = status["detail"][:1].upper() + status["detail"][1:] if status["detail"] else "Normal operations"
     updated = now_et.strftime("%b %-d, %-I:%M %p ET")
+
+    if not checks:
+        summary = "The 30-day history starts with the first scheduled check."
+    else:
+        n = len(checks)
+        summary = (f'<tspan font-weight="700" fill="#0F2A4A">{share}</tspan> of {n} check{"s" if n != 1 else ""} '
+                   f'in the last {DAYS_SHOWN} days found a delay')
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="Newark (EWR) right now: {escape(status["headline"])}">',
+        f'role="img" aria-label="{escape(AIRPORT_NAME)} right now: {escape(status["headline"])}">',
         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="#FFFFFF" stroke="#D6E4F2"/>',
         f'<rect x="0.5" y="0.5" width="8" height="{H-1}" rx="4" fill="{accent}"/>',
         # left side: current status
-        f'<text x="32" y="42" {font} font-size="13" font-weight="600" fill="#5B7590" letter-spacing="1.5">NEWARK (EWR) RIGHT NOW</text>',
+        f'<text x="32" y="42" {font} font-size="13" font-weight="600" fill="#5B7590" letter-spacing="1.5">{escape(AIRPORT_NAME.upper())} RIGHT NOW</text>',
         f'<text x="32" y="80" {font} font-size="22" font-weight="700" fill="#0F2A4A">{escape(status["headline"])}</text>',
         f'<text x="32" y="106" {font} font-size="14" fill="#2C4A6B">{escape(detail)}</text>',
-        f'<text x="32" y="150" {font} font-size="13" fill="#2C4A6B">'
-        f'<tspan font-weight="700" fill="#0F2A4A">{share}</tspan> of {len(checks)} checks in the last {DAYS_SHOWN} days found a delay</text>',
+        f'<text x="32" y="150" {font} font-size="13" fill="#2C4A6B">{summary}</text>',
         f'<text x="32" y="186" {font} font-size="11" fill="#7A90A6">Updated {escape(updated)} · Source: FAA NAS Status · Not an official FAA product</text>',
     ]
 
@@ -222,7 +234,7 @@ def main() -> None:
     svg = draw_card(status, load_history(), now_utc.astimezone(EASTERN))
     with open(CARD_SVG, "w", encoding="utf-8") as f:
         f.write(svg)
-    print(f"EWR: {status['headline']} ({status['detail'] or 'no reason given'})")
+    print(f"{AIRPORT}: {status['headline']} ({status['detail'] or 'no reason given'})")
 
 
 if __name__ == "__main__":
