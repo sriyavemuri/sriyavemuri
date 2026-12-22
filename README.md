@@ -19,7 +19,7 @@ I'm a data analyst finishing a Master of Business and Science in Analytics at Ru
 SQL · Python (pandas, NumPy, scikit-learn) · R · Excel · Tableau · Looker Studio · Git
 
 ### Get in touch
-[LinkedIn](https://www.linkedin.com/in/sriya-vemuri) · [Emai](mailto:vemurisriya@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/sriya-vemuri) · [Email](mailto:vemurisriya@gmail.com)
 
 <details>
   <summary>More about me</summary>
