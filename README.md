@@ -13,6 +13,7 @@ I'm a data analyst finishing a Master of Business and Science in Analytics at Ru
 | --- | --- | --- |
 | [Predicting Taxi-Out Times at EWR](https://github.com/sriyavemuri/predicting-taxi-out-at-ewr) | Compared three models on a time-based split of 20,500+ flights, and chose the simpler model because it held up better on new data | Python, pandas, scikit-learn |
 | [Drivers of Taxi-Out Delays at EWR](https://github.com/sriyavemuri/ewr_airport_delays_inferential-analysis_r) | Team regression analysis of 9,327 flights showing that surface congestion, peak hours, and rain drive longer taxi-out times | R |
+| [SpongeBob Dialogue Analysis](https://github.com/sriyavemuri/spongebob-dialogue-analysis) | Scraped and cleaned 12,000 lines of dialogue from 115 episodes into an interactive [Tableau dashboard](https://public.tableau.com/views/SpongeBobDialogueAnalysis/SpongeBobDialogueAnalysis) on who talks most and who mentions whom | Python, Tableau |
 
 ### Tools
 SQL · Python (pandas, NumPy, scikit-learn) · R · Excel · Tableau · Looker Studio · Git
