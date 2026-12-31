@@ -26,8 +26,3 @@ SQL · Python (pandas, NumPy, scikit-learn) · R · Excel · Tableau · Looker S
 <br />
 Outside work, you'll find me tracking planes, watching sports, or playing video games.
 </details>
-
-### Newark (EWR) right now
-A small data pipeline of mine. Many of my projects are based around EWR, so I felt it on brand to build this. Basically, every 3 hours, a scheduled script checks the FAA's public airport status feed for Newark (EWR), saves the result, and redraws this card. [How it works](ewr_status.py)
- 
-<img src="ewr-card.svg" alt="Current FAA delay status at Newark Liberty International Airport, with a 30-day history" width="100%">
